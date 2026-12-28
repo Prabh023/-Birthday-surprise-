@@ -33,7 +33,8 @@ body {
 
 .welcome-content h1 {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(65px, 15vw, 120px);
+  font-size: clamp(75px, 17vw, 145px);
+line-height: 1.1;
   font-weight: normal;
   background: linear-gradient(
     120deg,
