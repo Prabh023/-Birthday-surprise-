@@ -148,17 +148,17 @@ line-height: 1.1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
   align-content: center;
-  gap: 0px;
-  padding: 0px;
+  gap: 0;
+  padding: 0;
 }
 
 .balloon {
   position: relative;
-  width: 90px;
-  height: 115px;
+  width: 65px;
+  height: 95px;
   flex: 0 0 65px;
+  margin: -5px -3px;
   border-radius: 50% 50% 45% 45%;
   box-shadow:
     inset -9px -8px 15px rgba(0, 0, 0, 0.25),
@@ -182,9 +182,9 @@ line-height: 1.1;
   content: "";
   position: absolute;
   width: 1px;
-  height: 55px;
+  height: 35px;
   background: rgba(255, 255, 255, 0.55);
-  top: 88px;
+  top: 95px;
   left: 32px;
 }
 
