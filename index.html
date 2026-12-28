@@ -90,34 +90,52 @@ document.addEventListener("DOMContentLoaded", function () {
   const welcomeScreen = document.querySelector(".welcome-screen");
   const secondScreen = document.getElementById("secondScreen");
 
-  if (startButton && welcomeScreen && secondScreen) {
-    startButton.addEventListener("click", function () {
-      welcomeScreen.style.display = "none";
-      secondScreen.hidden = false;
-    });
+  startButton.addEventListener("click", function () {
+    welcomeScreen.style.display = "none";
+    secondScreen.hidden = false;
+  });
+
+  function playPopSound() {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audio = new AudioContext();
+
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(450, audio.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(
+      100, audio.currentTime + 0.12
+    );
+
+    volume.gain.setValueAtTime(0.3, audio.currentTime);
+    volume.gain.exponentialRampToValueAtTime(
+      0.001, audio.currentTime + 0.15
+    );
+
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.15);
   }
 
-  const balloons = document.querySelectorAll(".balloon");
+  secondScreen.addEventListener("click", function (event) {
+    const balloon = event.target.closest(".balloon");
 
-  balloons.forEach(function (balloon) {
+    if (!balloon || balloon.classList.contains("popped")) return;
 
-    balloon.addEventListener("click", function () {
+    playPopSound();
 
-      if (balloon.classList.contains("popped")) return;
+    balloon.classList.add("popped");
+    balloon.style.animation = "none";
+    balloon.style.transform = "scale(1.5)";
+    balloon.style.opacity = "0";
+    balloon.style.transition = "all 0.2s ease";
 
-      balloon.classList.add("popped");
-
-      balloon.style.animation = "none";
-      balloon.style.transition = "transform 0.2s ease, opacity 0.2s ease";
-      balloon.style.transform = "scale(1.5)";
-      balloon.style.opacity = "0";
-
-      setTimeout(function () {
-        balloon.remove();
-      }, 200);
-
-    });
-
+    setTimeout(function () {
+      balloon.remove();
+    }, 200);
   });
 
 });
