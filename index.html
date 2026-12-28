@@ -161,15 +161,13 @@ document.addEventListener("DOMContentLoaded", function () {
     balloon.style.opacity = "0";
     balloon.style.transition = "all 0.2s ease";
 
-    setTimeout(function () {
-  balloon.remove();
+    balloon.remove();
 
-  const remainingBalloons = secondScreen.querySelectorAll(".balloon");
+const remainingBalloons = secondScreen.querySelectorAll(".balloon");
 
-  if (remainingBalloons.length === 0) {
-    secondScreen.classList.add("balloons-finished");
-  }
-}, 200);
+if (remainingBalloons.length === 0) {
+  secondScreen.classList.add("balloons-finished");
+        }
   });
 
 });
