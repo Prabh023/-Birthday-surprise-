@@ -64,14 +64,20 @@
 
 </section>
   <script>
+document.addEventListener("DOMContentLoaded", function () {
+
   const startButton = document.getElementById("startButton");
   const welcomeScreen = document.querySelector(".welcome-screen");
   const secondScreen = document.getElementById("secondScreen");
 
-  startButton.addEventListener("click", function () {
-    welcomeScreen.style.display = "none";
-    secondScreen.hidden = false;
-  });
-</script>
+  if (startButton && welcomeScreen && secondScreen) {
+    startButton.addEventListener("click", function () {
+      welcomeScreen.style.display = "none";
+      secondScreen.hidden = false;
+    });
+  }
+
+});
+  </script>
 </body>
 </html>
