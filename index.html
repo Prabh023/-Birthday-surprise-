@@ -63,5 +63,15 @@
   </div>
 
 </section>
+  <script>
+  const startButton = document.getElementById("startButton");
+  const welcomeScreen = document.querySelector(".welcome-screen");
+  const secondScreen = document.getElementById("secondScreen");
+
+  startButton.addEventListener("click", function () {
+    welcomeScreen.style.display = "none";
+    secondScreen.hidden = false;
+  });
+</script>
 </body>
 </html>
