@@ -155,8 +155,9 @@ line-height: 1.1;
 
 .balloon {
   position: relative;
-  width: 65px;
-  height: 85px;
+  width: 90px;
+  height: 115px;
+  flex: 0 0 90px;
   border-radius: 50% 50% 45% 45%;
   box-shadow:
     inset -9px -8px 15px rgba(0, 0, 0, 0.25),
