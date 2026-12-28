@@ -82,17 +82,19 @@ line-height: 1.1;
 .cloud-one {
   top: 10%;
   left: -100px;
+  opacity: 0.10;
 }
 
 .cloud-two {
   bottom: 5%;
   right: -100px;
+  opacity: 0.10;
 }
 
 .cloud-three {
   top: 45%;
   left: 35%;
-  opacity: 0.12;
+  opacity: 0.05;
 }
 
 .decorations span {
