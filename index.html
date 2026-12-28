@@ -162,8 +162,14 @@ document.addEventListener("DOMContentLoaded", function () {
     balloon.style.transition = "all 0.2s ease";
 
     setTimeout(function () {
-      balloon.remove();
-    }, 200);
+  balloon.remove();
+
+  const remainingBalloons = secondScreen.querySelectorAll(".balloon");
+
+  if (remainingBalloons.length === 0) {
+    secondScreen.classList.add("balloons-finished");
+  }
+}, 200);
   });
 
 });
