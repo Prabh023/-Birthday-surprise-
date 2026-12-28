@@ -83,42 +83,68 @@
   </div>
 
 </section>
-  <script>
+  
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
   const startButton = document.getElementById("startButton");
   const welcomeScreen = document.querySelector(".welcome-screen");
   const secondScreen = document.getElementById("secondScreen");
 
+  let audioContext;
+  let noiseBuffer;
+
+  function prepareSound() {
+    if (audioContext) return;
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioContext = new AudioContext();
+
+    const length = audioContext.sampleRate * 0.18;
+    noiseBuffer = audioContext.createBuffer(
+      1, length, audioContext.sampleRate
+    );
+
+    const data = noiseBuffer.getChannelData(0);
+
+    for (let i = 0; i < length; i++) {
+      data[i] = (Math.random() * 2 - 1) *
+        Math.pow(1 - i / length, 3);
+    }
+  }
+
+  function playPopSound() {
+    prepareSound();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const noise = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const volume = audioContext.createGain();
+
+    noise.buffer = noiseBuffer;
+    filter.type = "lowpass";
+    filter.frequency.value = 1800;
+
+    volume.gain.setValueAtTime(0.7, audioContext.currentTime);
+    volume.gain.exponentialRampToValueAtTime(
+      0.001, audioContext.currentTime + 0.16
+    );
+
+    noise.connect(filter);
+    filter.connect(volume);
+    volume.connect(audioContext.destination);
+
+    noise.start();
+    noise.stop(audioContext.currentTime + 0.18);
+  }
+
   startButton.addEventListener("click", function () {
     welcomeScreen.style.display = "none";
     secondScreen.hidden = false;
   });
-
-  function playPopSound() {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const audio = new AudioContext();
-
-    const oscillator = audio.createOscillator();
-    const volume = audio.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(450, audio.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(
-      100, audio.currentTime + 0.12
-    );
-
-    volume.gain.setValueAtTime(0.3, audio.currentTime);
-    volume.gain.exponentialRampToValueAtTime(
-      0.001, audio.currentTime + 0.15
-    );
-
-    oscillator.connect(volume);
-    volume.connect(audio.destination);
-
-    oscillator.start();
-    oscillator.stop(audio.currentTime + 0.15);
-  }
 
   secondScreen.addEventListener("click", function (event) {
     const balloon = event.target.closest(".balloon");
@@ -140,5 +166,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
 </body>
 </html>
