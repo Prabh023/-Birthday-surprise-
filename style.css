@@ -143,14 +143,14 @@ line-height: 1.1;
 
 .balloons {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
-  align-content: center;
-  gap: 12px;
-  padding: 15px;
+  align-content: space-around;
+  gap: 8px;
+  padding: 10px;
 }
 
 .balloon {
