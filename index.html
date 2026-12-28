@@ -97,7 +97,30 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const balloons = document.querySelectorAll(".balloon");
+
+  balloons.forEach(function (balloon) {
+
+    balloon.addEventListener("click", function () {
+
+      if (balloon.classList.contains("popped")) return;
+
+      balloon.classList.add("popped");
+
+      balloon.style.animation = "none";
+      balloon.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+      balloon.style.transform = "scale(1.5)";
+      balloon.style.opacity = "0";
+
+      setTimeout(function () {
+        balloon.remove();
+      }, 200);
+
+    });
+
+  });
+
 });
-  </script>
+</script>
 </body>
 </html>
