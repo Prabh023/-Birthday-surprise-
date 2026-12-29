@@ -372,8 +372,28 @@ line-height: 1.1;
   border-radius: 2px;
 }
 
+
 @media (min-width: 600px) {
   .photo-gallery {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+.next-arrow {
+  position: absolute;
+  bottom: 25px;
+  right: 22px;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #d9b56d;
+  color: #17120a;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 220, 150, 0.5);
+}
+
+.balloon-screen:not(.balloons-finished) .next-arrow {
+  display: none;
 }
