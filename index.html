@@ -91,6 +91,26 @@
   
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  const thirdScreen = document.getElementById("thirdScreen");
+  const envelopeArea = document.getElementById("envelopeArea");
+  const scrapbookBoard = document.getElementById("scrapbookBoard");
+
+  let envelopeOpened = false;
+  let photosStarted = false;
+
+  envelopeArea.addEventListener("click", function () {
+    if (!envelopeOpened) {
+      envelopeArea.classList.add("opened");
+      envelopeOpened = true;
+      return;
+    }
+
+    if (photosStarted) return;
+    photosStarted = true;
+
+    envelopeArea.style.display = "none";
+    scrapbookBoard.hidden = false;
+  });
 
   const startButton = document.getElementById("startButton");
   const welcomeScreen = document.querySelector(".welcome-screen");
