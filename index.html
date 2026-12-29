@@ -116,8 +116,22 @@ document.addEventListener("DOMContentLoaded", function () {
     if (photosStarted) return;
     photosStarted = true;
 
-    envelopeArea.style.display = "none";
+        envelopeArea.style.display = "none";
     scrapbookBoard.hidden = false;
+
+    const photos = scrapbookBoard.querySelectorAll(".photo-gallery img");
+
+    photos.forEach(function (photo, index) {
+      photo.style.opacity = "0";
+      photo.style.transform = "translateY(60px)";
+      photo.style.transition = "all 0.8s ease";
+
+      setTimeout(function () {
+        photo.style.opacity = "1";
+        photo.style.transform = "translateY(0)";
+      }, index * 1200);
+    });
+    
   });
 
   const startButton = document.getElementById("startButton");
