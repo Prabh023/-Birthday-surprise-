@@ -230,7 +230,7 @@ line-height: 1.1;
 .heart-hotspot {
   position: absolute;
   left: 39%;
-  top: 35%;
+  top: 0%;
   width: 29%;
   height: 15%;
   z-index: 3;
