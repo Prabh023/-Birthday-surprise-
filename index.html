@@ -87,13 +87,21 @@
     <div class="balloon yellow"></div>
   </div>
 
+  <button id="nextToPhotos" class="next-arrow">➜</button>
+  
 </section>
   
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const thirdScreen = document.getElementById("thirdScreen");
+  const nextToPhotos = document.getElementById("nextToPhotos");
   const envelopeArea = document.getElementById("envelopeArea");
   const scrapbookBoard = document.getElementById("scrapbookBoard");
+
+  nextToPhotos.addEventListener("click", function () {
+  secondScreen.hidden = true;
+  thirdScreen.hidden = false;
+});
 
   let envelopeOpened = false;
   let photosStarted = false;
@@ -173,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function () {
 backgroundMusic.play();
     welcomeScreen.style.display = "none";
     secondScreen.hidden = false;
-    thirdScreen.hidden = false;
+    
   });
 heartHotspot.addEventListener("click", function (event) {
   event.stopPropagation();
