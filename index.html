@@ -159,8 +159,12 @@ heartHotspot.addEventListener("click", function (event) {
 
   if (!secondScreen.classList.contains("balloons-finished")) return;
 
+  backgroundMusic.volume = 0.15;
   voiceNote.currentTime = 0;
   voiceNote.play();
+});
+  voiceNote.addEventListener("ended", function () {
+  backgroundMusic.volume = 0.5;
 });
   secondScreen.addEventListener("click", function (event) {
     const balloon = event.target.closest(".balloon");
