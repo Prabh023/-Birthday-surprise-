@@ -151,7 +151,14 @@ document.addEventListener("DOMContentLoaded", function () {
     welcomeScreen.style.display = "none";
     secondScreen.hidden = false;
   });
+heartHotspot.addEventListener("click", function (event) {
+  event.stopPropagation();
 
+  if (!secondScreen.classList.contains("balloons-finished")) return;
+
+  voiceNote.currentTime = 0;
+  voiceNote.play();
+});
   secondScreen.addEventListener("click", function (event) {
     const balloon = event.target.closest(".balloon");
 
