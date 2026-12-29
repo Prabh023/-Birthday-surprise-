@@ -95,6 +95,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const startButton = document.getElementById("startButton");
   const welcomeScreen = document.querySelector(".welcome-screen");
   const secondScreen = document.getElementById("secondScreen");
+  const backgroundMusic = document.getElementById("backgroundMusic");
   const heartHotspot = document.getElementById("heartHotspot");
   const voiceNote = document.getElementById("voiceNote");
   let audioContext;
@@ -148,6 +149,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   startButton.addEventListener("click", function () {
+    backgroundMusic.volume = 0.5;
+backgroundMusic.play();
     welcomeScreen.style.display = "none";
     secondScreen.hidden = false;
   });
