@@ -227,3 +227,20 @@ line-height: 1.1;
   opacity: 1;
   transition: filter 1.5s ease, opacity 1.5s ease;
 }
+.heart-hotspot {
+  position: absolute;
+  left: 39%;
+  top: 52%;
+  width: 29%;
+  height: 15%;
+  z-index: 3;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.balloon-screen.balloons-finished .heart-hotspot {
+  pointer-events: auto;
+}
