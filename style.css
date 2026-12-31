@@ -264,18 +264,25 @@ line-height: 1.1;
 
 .envelope-area {
   position: relative;
-  width: 280px;
-  height: 190px;
+  width: min(88vw, 390px);
+  height: min(60vw, 260px);
   perspective: 1000px;
+  filter: drop-shadow(0 12px 18px rgba(65, 42, 20, 0.22));
 }
 
 .envelope {
   position: absolute;
   inset: 0;
-  background: #ead9a9;
-  border: 2px solid #c9b77f;
-  border-radius: 5px;
-  box-shadow: 0 0 35px rgba(255, 220, 150, 0.18);
+  overflow: hidden;
+  border: 2px solid #bda477;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255,255,230,.55), transparent 40%),
+    radial-gradient(ellipse at 80% 90%, rgba(166,119,65,.20), transparent 45%),
+    linear-gradient(135deg, #f7edcf, #e8d5aa 55%, #f4e7c7);
+  box-shadow:
+    inset 0 0 25px rgba(139, 99, 48, .20),
+    0 5px 15px rgba(80, 50, 20, .18);
   cursor: pointer;
 }
 
@@ -284,50 +291,56 @@ line-height: 1.1;
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(145deg, transparent 49%, #d4c18f 50%, transparent 51%),
-    linear-gradient(35deg, transparent 49%, #d4c18f 50%, transparent 51%);
+    linear-gradient(145deg, transparent 49.5%, #d2bd91 50%, #f4e6c6 51%, transparent 52%),
+    linear-gradient(35deg, transparent 49.5%, #d9c49a 50%, #f5e8ca 51%, transparent 52%);
+  z-index: 1;
 }
 
 .envelope-flap {
   position: absolute;
   top: 0;
   left: 0;
-  width: 0;
-  height: 0;
-  border-left: 138px solid transparent;
-  border-right: 138px solid transparent;
-  border-top: 105px solid #d8c596;
+  width: 100%;
+  height: 72%;
+  background: linear-gradient(145deg, #f8edcf, #e8d4aa);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top;
-  transition: transform 0.8s ease;
+  transition: transform 1s ease;
   z-index: 3;
+  filter: drop-shadow(0 3px 3px rgba(100, 70, 30, .25));
 }
 
 .wax-seal {
   position: absolute;
-  top: 75px;
+  top: 48%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #b94b5c;
-  color: #f9d5d8;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 48% 52% 50% 48%;
+  background:
+    radial-gradient(circle at 35% 28%, #e99a9c, #bd626b 55%, #91434e);
+  border: 3px solid #d68a8c;
+  color: #f7c5c4;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  box-shadow: 0 0 15px rgba(220, 90, 110, 0.4);
-  z-index: 4;
-  transition: opacity 0.5s, transform 0.5s;
+  font-size: 34px;
+  box-shadow:
+    inset 0 0 0 4px rgba(255,220,215,.20),
+    0 4px 9px rgba(90, 35, 40, .30);
+  z-index: 5;
+  transition: opacity .5s, transform .5s;
 }
 
 .pressed-flowers {
   position: absolute;
-  top: 55px;
-  left: 8px;
-  font-size: 25px;
-  z-index: 5;
+  top: 30%;
+  left: 5%;
+  font-size: clamp(20px, 6vw, 34px);
+  z-index: 4;
   transform: rotate(-15deg);
+  filter: drop-shadow(1px 2px 2px rgba(80, 60, 30, .25));
 }
 
 .envelope-area.opened .envelope-flap {
@@ -336,7 +349,7 @@ line-height: 1.1;
 
 .envelope-area.opened .wax-seal {
   opacity: 0;
-  transform: translateX(-50%) scale(1.5);
+  transform: translate(-50%, -50%) scale(1.5);
 }
 
 .scrapbook-board {
