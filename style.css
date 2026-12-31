@@ -397,3 +397,56 @@ line-height: 1.1;
 .balloon-screen:not(.balloons-finished) .next-arrow {
   display: none;
 }
+/* Envelope blurred behind photos */
+.envelope-area.photo-background {
+  filter: blur(5px);
+  opacity: 0.55;
+  transform: scale(0.95);
+  transition: filter 1s ease, opacity 1s ease;
+  z-index: 1;
+}
+
+/* Photo display area */
+.scrapbook-board.showing-photos {
+  background: transparent;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scrapbook-board.showing-photos .photo-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+}
+
+.photo-gallery img.single-photo {
+  width: 230px;
+  height: 290px;
+  max-width: 75vw;
+  object-fit: cover;
+  padding: 8px;
+  background: #f7efd9;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  border-radius: 3px;
+}
+
+.photo-gallery img.photo-slide {
+  animation: photoSlideIn 0.8s ease both;
+}
+
+@keyframes photoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px) rotate(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+  }
+}
+
