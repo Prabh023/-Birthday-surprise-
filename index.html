@@ -113,26 +113,48 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    if (photosStarted) return;
+        if (photosStarted) return;
     photosStarted = true;
 
-        envelopeArea.style.display = "none";
+    envelopeArea.classList.add("photo-background");
     scrapbookBoard.hidden = false;
+    scrapbookBoard.classList.add("showing-photos");
 
     const photos = scrapbookBoard.querySelectorAll(".photo-gallery img");
 
     photos.forEach(function (photo, index) {
-      photo.style.opacity = "0";
-      photo.style.transform = "translateY(60px)";
-      photo.style.transition = "all 0.8s ease";
-
-      setTimeout(function () {
-        photo.style.opacity = "1";
-        photo.style.transform = "translateY(0)";
-      }, index * 1200);
+      photo.classList.add("single-photo");
+      photo.style.display = "none";
     });
+
+    let currentPhoto = 0;
+
+    function showNextPhoto() {
+      photos.forEach(function (photo) {
+        photo.style.display = "none";
+        photo.classList.remove("photo-slide");
+      });
+
+      if (currentPhoto < photos.length) {
+        const photo = photos[currentPhoto];
+        photo.style.display = "block";
+        photo.classList.add("photo-slide");
+
+        currentPhoto++;
+        setTimeout(showNextPhoto, 2500);
+      } else {
+        scrapbookBoard.classList.remove("showing-photos");
+        photos.forEach(function (photo) {
+          photo.style.display = "block";
+          photo.classList.remove("single-photo", "photo-slide");
+        });
+        envelopeArea.style.display = "none";
+      }
+    }
+
+    showNextPhoto();
     
-  });
+     });
 
   const startButton = document.getElementById("startButton");
   const welcomeScreen = document.querySelector(".welcome-screen");
