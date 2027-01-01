@@ -447,7 +447,7 @@ line-height: 1.1;
 }
 .next-arrow {
   position: absolute;
-  bottom: 25px;
+  bottom: 65px;
   right: 22px;
   z-index: 10;
   width: 48px;
